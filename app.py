@@ -28,7 +28,7 @@ def load_draws(file_bytes):
     df["first"] = df["first"].str.replace(r"\D", "", regex=True).str.zfill(6)
     df["back2"] = df["back2"].str.replace(r"\D", "", regex=True).str.zfill(2)
     df = df.dropna(subset=["date"])
-    df = df[(df["first"].str.fullmatch(r"\\d{6}")) & (df["back2"].str.fullmatch(r"\\d{2}"))]
+    df = df[(df["first"].str.fullmatch(r"\d{6}")) & (df["back2"].str.fullmatch(r"\d{2}"))]
     df = df.sort_values("date").drop_duplicates("date", keep="last").reset_index(drop=True)
     return df
 
